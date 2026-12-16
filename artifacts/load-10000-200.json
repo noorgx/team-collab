@@ -1,0 +1,31 @@
+{
+ "sockets": 10000,
+ "connected": 10000,
+ "connect_failed": 0,
+ "connect_seconds": 14.1,
+ "connect_ms_p50": 62,
+ "instances": {
+  "api1": 5000,
+  "api2": 5000
+ },
+ "channels": 100,
+ "messages_sent": 10112,
+ "send_errors": 0,
+ "rate_per_s": 200,
+ "seconds": 60,
+ "deliveries_expected": 1011200,
+ "deliveries_received": 1011200,
+ "delivered_pct": 100,
+ "deliveries_per_s": 16853,
+ "ack_ms": {
+  "p50": 9,
+  "p95": 12,
+  "p99": 16
+ },
+ "delivery_ms": {
+  "p50": 8,
+  "p95": 11,
+  "p99": 15,
+  "max": 52
+ }
+}

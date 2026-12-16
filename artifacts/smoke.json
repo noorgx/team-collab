@@ -1,0 +1,97 @@
+{
+ "register 3 users": {
+  "ok": true
+ },
+ "wrong password is 401": {
+  "ok": true
+ },
+ "workspace with channels, board and 3 members": {
+  "ok": true
+ },
+ "non-member cannot read a channel (403)": {
+  "ok": true
+ },
+ "sockets spread over two instances": {
+  "ok": true,
+  "detail": [
+   "api2",
+   "api1",
+   "api2"
+  ]
+ },
+ "message delivered across instances": {
+  "ok": true,
+  "detail": {
+   "ms": 11,
+   "seq": "1"
+  }
+ },
+ "resend with the same client id returns the same message, no second broadcast": {
+  "ok": true
+ },
+ "thread reply stored, author notified": {
+  "ok": true
+ },
+ "@mention creates a notification": {
+  "ok": true
+ },
+ "typing reaches the others": {
+  "ok": true
+ },
+ "presence: cy offline seen by ana": {
+  "ok": true
+ },
+ "catch-up after reconnect returns exactly the missed messages in order": {
+  "ok": true
+ },
+ "presence: cy back online": {
+  "ok": true
+ },
+ "concurrent card moves: exactly one wins, the other gets 409 with the current card": {
+  "ok": true,
+  "detail": {
+   "a": false,
+   "b": true
+  }
+ },
+ "card move broadcast to the board": {
+  "ok": true
+ },
+ "reorder within a column by fractional position": {
+  "ok": true,
+  "detail": [
+   "Announce",
+   "Tag release"
+  ]
+ },
+ "file upload, size check, download by another member": {
+  "ok": true
+ },
+ "disallowed file type refused": {
+  "ok": true
+ },
+ "outsider cannot download": {
+  "ok": true
+ },
+ "keyword search finds the message": {
+  "ok": true
+ },
+ "semantic search finds it by meaning (no shared keyword)": {
+  "ok": true,
+  "detail": [
+   "I can review the changelog draft tomorro",
+   "Release kickoff at 10:00, @ben please ow",
+   "Status update 0"
+  ]
+ },
+ "search is limited to the caller's workspaces": {
+  "ok": true
+ },
+ "thread summary from the AI service": {
+  "ok": true,
+  "detail": "Ana has scheduled the release kickoff for 10:00 with Ben owning the changelog and Cy reviewing it tomorrow. The team will proceed to the kickoff meeting at the designated time. No open questions remain regarding ownership or timing."
+ },
+ "summary cached until the thread grows": {
+  "ok": true
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "questions": 20,
+ "modes": {
+  "keyword": {
+   "hit_at_1": 0.55,
+   "hit_at_5": 0.7,
+   "keyword_phrased_hit_at_5": 1,
+   "meaning_phrased_hit_at_5": 0.63,
+   "misses": [
+    "why is checkout slow since this week",
+    "when will the test environment be back",
+    "who is leading the build pipeline change",
+    "when do we stop merging for the release",
+    "which typeface did we choose",
+    "why did cloud costs go up"
+   ]
+  },
+  "semantic": {
+   "hit_at_1": 0.9,
+   "hit_at_5": 1,
+   "keyword_phrased_hit_at_5": 1,
+   "meaning_phrased_hit_at_5": 1,
+   "misses": []
+  },
+  "hybrid": {
+   "hit_at_1": 0.8,
+   "hit_at_5": 1,
+   "keyword_phrased_hit_at_5": 1,
+   "meaning_phrased_hit_at_5": 1,
+   "misses": []
+  }
+ }
+}
