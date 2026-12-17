@@ -57,11 +57,24 @@ Also found and fixed:
 ## Screenshots
 
 <!-- gallery:screenshots:start -->
+4 screenshots from local runs (showcase, not client data).
+
+<table>
+<tr><td width="50%" valign="top"><a href="docs/screenshots/01-thread-summary.png"><img src="docs/screenshots/01-thread-summary.png" alt="Thread, AI summary, typing, presence"></a><br><sub>Thread, AI summary, typing, presence</sub></td><td width="50%" valign="top"><a href="docs/screenshots/02-board.png"><img src="docs/screenshots/02-board.png" alt="Kanban board, live card moves"></a><br><sub>Kanban board, live card moves</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="docs/screenshots/03-search.png"><img src="docs/screenshots/03-search.png" alt="Hybrid search: the answer first, no shared keyword"></a><br><sub>Hybrid search: the answer first, no shared keyword</sub></td><td width="50%" valign="top"><a href="docs/screenshots/04-notifications.png"><img src="docs/screenshots/04-notifications.png" alt="Mention notification"></a><br><sub>Mention notification</sub></td></tr>
+</table>
 <!-- gallery:screenshots:end -->
 
 ## Architecture
 
 <!-- gallery:architecture:start -->
+Nine draw.io diagrams; source in `docs/diagrams/architecture.drawio`. Click for full size.
+
+<table>
+<tr><td width="33%" valign="top"><a href="docs/diagrams/1-context.png"><img src="docs/diagrams/1-context.png" alt="1. System context"></a><br><sub>1. System context</sub></td><td width="33%" valign="top"><a href="docs/diagrams/2-containers.png"><img src="docs/diagrams/2-containers.png" alt="2. Containers"></a><br><sub>2. Containers</sub></td><td width="33%" valign="top"><a href="docs/diagrams/3-deployment.png"><img src="docs/diagrams/3-deployment.png" alt="3. Deployment (AWS)"></a><br><sub>3. Deployment (AWS)</sub></td></tr>
+<tr><td width="33%" valign="top"><a href="docs/diagrams/4-data-flow.png"><img src="docs/diagrams/4-data-flow.png" alt="4. Data flow"></a><br><sub>4. Data flow</sub></td><td width="33%" valign="top"><a href="docs/diagrams/5-sequence.png"><img src="docs/diagrams/5-sequence.png" alt="5. Sequence: send, deliver, reconnect"></a><br><sub>5. Sequence: send, deliver, reconnect</sub></td><td width="33%" valign="top"><a href="docs/diagrams/6-use-cases.png"><img src="docs/diagrams/6-use-cases.png" alt="6. Use cases"></a><br><sub>6. Use cases</sub></td></tr>
+<tr><td width="33%" valign="top"><a href="docs/diagrams/7-modules.png"><img src="docs/diagrams/7-modules.png" alt="7. Modules"></a><br><sub>7. Modules</sub></td><td width="33%" valign="top"><a href="docs/diagrams/8-data-model.png"><img src="docs/diagrams/8-data-model.png" alt="8. ERD"></a><br><sub>8. ERD</sub></td><td width="33%" valign="top"><a href="docs/diagrams/9-state-machines.png"><img src="docs/diagrams/9-state-machines.png" alt="9. State machines"></a><br><sub>9. State machines</sub></td></tr>
+</table>
 <!-- gallery:architecture:end -->
 
 ## Run it
@@ -95,6 +108,10 @@ Summaries add Claude Haiku tokens per click. A staging copy (single-AZ, small no
 ## Decisions
 
 <!-- gallery:decisions:start -->
+- [1. Socket.IO with the Redis adapter, websocket transport only](docs/adr/0001-socketio-redis-adapter.md)
+- [2. Per-channel sequence numbers, client message ids, catch-up by seq](docs/adr/0002-ordering-idempotency-catchup.md)
+- [3. Presence in Redis with heartbeats, changes batched every 2 s](docs/adr/0003-presence-batching.md)
+- [4. Search: Postgres full text plus pgvector, fused; AI in a Python service](docs/adr/0004-search-and-ai.md)
 <!-- gallery:decisions:end -->
 
 ## Limits
