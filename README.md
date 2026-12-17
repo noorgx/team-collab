@@ -2,8 +2,6 @@
 
 Showcase project. Teamspace and Northwind are fictional; all data is generated.
 
-![Thread with AI summary](docs/screenshots/01-thread-summary.png)
-
 - **Chat**: channels, threads, typing, @mentions and reply notifications
 - **Presence**: Redis heartbeats; a crashed server's users go offline on their own
 - **Delivery**: per-channel sequence numbers, so a reconnecting client catches up with no gaps; resends with the same client id are not duplicated
@@ -13,7 +11,11 @@ Showcase project. Teamspace and Northwind are fictional; all data is generated.
 - **Stack**: NestJS 11 + Socket.IO 4.8 with the Redis adapter (any instance serves any socket), PostgreSQL 17 + pgvector, BullMQ, FastAPI + a Python worker, React + shadcn/ui
 - **AWS Terraform**: ALB with websockets, Fargate, RDS, ElastiCache Valkey, S3, CloudFront
 
-## Numbers (local, docker compose, 2 API instances behind nginx)
+![Thread with AI summary](docs/screenshots/01-thread-summary.png)
+
+## Results
+
+Local, docker compose, 2 API instances behind nginx.
 
 | Check | Result |
 |---|---|
@@ -32,7 +34,7 @@ The smoke checks cover:
 - file upload with a size check, and access control on files and search
 - keyword and semantic search, and a cached summary
 
-## What load testing changed
+## What testing found
 
 | Version | 5,000 sockets connect in | Connect p50 | Delivery p99 |
 |---|---|---|---|
@@ -46,17 +48,21 @@ Also found and fixed:
 - The first semantic searches timed out while Ollama loaded the model; the AI service now warms it at start.
 - A newer Chrome made `scrollIntoView()` return a Promise, which crashed a React effect.
 
+## How it works
+
+- Per-channel sequence numbers give ordering, idempotent resends and catch-up (ADR 2).
+- Socket.IO with the Redis adapter: any instance serves any socket (ADR 1).
+- Presence is batched every 2 s (ADR 3); search and AI are in ADR 4.
+
+## Screenshots
+
+<!-- gallery:screenshots:start -->
+<!-- gallery:screenshots:end -->
+
 ## Architecture
 
-| | |
-|---|---|
-| ![Context](docs/diagrams/1-context.png) | ![Containers](docs/diagrams/2-containers.png) |
-| ![Deployment](docs/diagrams/3-deployment-aws.png) | ![Data flow](docs/diagrams/4-data-flow.png) |
-| ![Sequence](docs/diagrams/5-sequence.png) | ![Use cases](docs/diagrams/6-use-cases.png) |
-| ![Modules](docs/diagrams/7-modules.png) | ![ERD](docs/diagrams/8-erd.png) |
-| ![State machines](docs/diagrams/9-state-machines.png) | |
-
-Decisions: `docs/adr/` (Socket.IO + Redis adapter; ordering, idempotency and catch-up; presence batching; search and AI).
+<!-- gallery:architecture:start -->
+<!-- gallery:architecture:end -->
 
 ## Run it
 
@@ -71,14 +77,9 @@ node scripts/seed_demo.mjs                # demo workspace (password in .env.exa
 cd web && npm ci && npx vite              # app on :5197
 ```
 
-## Gallery
+## Cloud version
 
-| | |
-|---|---|
-| ![Thread](docs/screenshots/01-thread-summary.png) Thread, AI summary, typing, presence | ![Board](docs/screenshots/02-board.png) Kanban board, live card moves |
-| ![Search](docs/screenshots/03-search.png) Hybrid search: the answer first, no shared keyword | ![Notifications](docs/screenshots/04-notifications.png) Mention notification |
-
-## Cost (AWS eu-west-1, as sized in Terraform, list prices, before traffic)
+AWS Terraform (validates): ALB with websockets, Fargate, RDS, ElastiCache Valkey, S3, CloudFront. Cost (AWS eu-west-1, as sized in Terraform, list prices, before traffic):
 
 | Item | Per month |
 |---|---|
@@ -90,6 +91,11 @@ cd web && npm ci && npx vite              # app on :5197
 | **Total** | **about $1,125** |
 
 Summaries add Claude Haiku tokens per click. A staging copy (single-AZ, small nodes, one NAT) is about $300.
+
+## Decisions
+
+<!-- gallery:decisions:start -->
+<!-- gallery:decisions:end -->
 
 ## Limits
 
