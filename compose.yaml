@@ -77,7 +77,7 @@ services:
     image: ollama/ollama:0.40.22
     ports: ["11450:11434"]
     environment: { OLLAMA_KEEP_ALIVE: "30m" }
-    volumes: ["models:/root/.ollama"]
+    volumes: ["${OLLAMA_MODELS:-models}:/root/.ollama"]
     deploy:
       resources:
         reservations:
